@@ -26,6 +26,13 @@ class WooCommerceClient:
         # Create session
         self.session = requests.Session()
         self.session.auth = HTTPBasicAuth(consumer_key, consumer_secret)
+        # WooCommerce requires query params for HTTP (non-HTTPS) auth
+        if self.site_url.startswith("http://"):
+            self.session.params = {
+                **getattr(self.session, "params", {}),
+                "consumer_key": consumer_key,
+                "consumer_secret": consumer_secret,
+            }
         self.session.headers.update({
             'Content-Type': 'application/json',
             'User-Agent': 'NewProductEmail-Setup/1.0'

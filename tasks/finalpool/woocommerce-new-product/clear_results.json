@@ -1,18 +1,18 @@
 {
   "success": true,
   "products": {
-    "total_found": 7,
-    "deleted": 7,
+    "total_found": 0,
+    "deleted": 0,
     "failed": 0
   },
   "customers": {
     "deleted": 0,
-    "preserved": 40,
+    "preserved": 0,
     "failed": 0
   },
   "categories": {
-    "deleted": 4,
+    "deleted": 0,
     "failed": 0
   },
-  "timestamp": "2025-10-16T14:20:07.790595"
+  "timestamp": "2026-02-21T09:15:50.519252"
 }

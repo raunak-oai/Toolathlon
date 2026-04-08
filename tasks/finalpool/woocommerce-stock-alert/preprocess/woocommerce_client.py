@@ -27,6 +27,13 @@ class WooCommerceClient:
         self.auth = HTTPBasicAuth(consumer_key, consumer_secret)
         self.session = requests.Session()
         self.session.auth = self.auth
+        # WooCommerce requires query params for HTTP (non-HTTPS) auth
+        if self.site_url.startswith("http://"):
+            self.session.params = {
+                **getattr(self.session, "params", {}),
+                "consumer_key": consumer_key,
+                "consumer_secret": consumer_secret,
+            }
         self.logger = self._setup_logging()
     
     def _setup_logging(self):

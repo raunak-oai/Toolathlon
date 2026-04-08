@@ -23,6 +23,13 @@ class WooCommerceClient:
         self.auth = HTTPBasicAuth(consumer_key, consumer_secret)
         self.session = requests.Session()
         self.session.auth = self.auth
+        # WooCommerce requires query params for HTTP (non-HTTPS) auth
+        if self.site_url.startswith("http://"):
+            self.session.params = {
+                **getattr(self.session, "params", {}),
+                "consumer_key": consumer_key,
+                "consumer_secret": consumer_secret,
+            }
 
         # API rate limit: avoid exceeding rate limit
         self.request_delay = 0.5  # 500ms between each request

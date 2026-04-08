@@ -13,7 +13,7 @@
         "message": "Folder cleared, 0 emails remaining"
       }
     },
-    "timestamp": "2025-09-17T20:49:08.648707"
+    "timestamp": "2026-02-21T09:22:53.610933"
   },
   "blog_clear": {
     "status": "SKIPPED!"
@@ -21,7 +21,7 @@
   "store_clear": {
     "success": true,
     "products": {
-      "total_found": 0,
+      "total_found": 398,
       "deleted": 0,
       "failed": 0
     },
@@ -29,6 +29,6 @@
       "deleted": 0,
       "failed": 0
     },
-    "timestamp": "2025-09-17T20:49:09.375583"
+    "timestamp": "2026-02-21T09:23:19.420929"
   }
 }

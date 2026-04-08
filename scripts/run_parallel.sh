@@ -9,6 +9,11 @@
 # export TOOLATHLON_OPENAI_BASE_URL
 # export TOOLATHLON_OPENAI_API_KEY
 
+# Resolve repo root for consistent paths/imports
+PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$PROJECT_ROOT"
+export PYTHONPATH="$PROJECT_ROOT"
+
 # Configuration Variables - Modify as needed
 TASKS_FOLDER="finalpool"
 TAG="full"
@@ -17,6 +22,40 @@ TAG="full"
 MODEL_NAME="${1:-gpt-5-mini}"
 DUMP_PATH="${2:-./parallel_debug_gpt5}"
 MODEL_PROVIDER="${3:-unified}"
+
+# Ensure required OpenAI-compatible env vars exist for providers that need them
+if [ "$MODEL_PROVIDER" = "openai_stateful_responses" ]; then
+    if [ -z "${TOOLATHLON_OPENAI_BASE_URL+x}" ]; then
+        export TOOLATHLON_OPENAI_BASE_URL="https://api.openai.com/v1"
+        echo "TOOLATHLON_OPENAI_BASE_URL not set; defaulting to https://api.openai.com/v1"
+    fi
+    if [ -z "${TOOLATHLON_OPENAI_API_KEY+x}" ]; then
+        TOOLATHLON_OPENAI_API_KEY="$(python - <<'PY'
+import re
+from pathlib import Path
+cfg = Path("configs/global_configs.py")
+key = ""
+if cfg.exists():
+    text = cfg.read_text()
+    m = re.search(r'openai_official_key\\s*=\\s*\"([^\"]*)\"', text)
+    if m:
+        key = m.group(1)
+print("" if key.lower() == "xxx" else key)
+PY
+)"
+        if [ -z "$TOOLATHLON_OPENAI_API_KEY" ]; then
+            echo "ERROR: TOOLATHLON_OPENAI_API_KEY not set and no openai_official_key found in configs/global_configs.py"
+            exit 1
+        fi
+        export TOOLATHLON_OPENAI_API_KEY
+        echo "TOOLATHLON_OPENAI_API_KEY not set; loaded from configs/global_configs.py"
+    fi
+elif [ "$MODEL_PROVIDER" = "unified" ]; then
+    if [ -z "${TOOLATHLON_OPENAI_BASE_URL+x}" ]; then
+        echo "ERROR: TOOLATHLON_OPENAI_BASE_URL is required for unified provider"
+        exit 1
+    fi
+fi
 
 # task-execution related arguments
 MAX_STEPS="100" # this is the maximum number of steps an agent can take in a single turn, you can set it to a larger value if you want to evaluate on a longer trajectory
@@ -28,6 +67,7 @@ TEMPERATURE="0.6"
 echo "Using temperature ${TEMPERATURE} for agent model."
 TOP_P="1"
 MAX_TOKENS="8192"
+REASONING_EFFORT="${REASONING_EFFORT:-}"
 IMAGE_NAME=${5:-"lockon0927/toolathlon-task-image:1016beta"}  # Docker image to use
 
 mkdir -p $DUMP_PATH
@@ -44,6 +84,11 @@ CONFIG_FILE=${6:-"scripts/temp_configs/temp_parallel_config_${RANDOM_SUFFIX}.jso
 
 # if CONFIG_FILE DOES NOT exist, we will generate it; otherwise we just use it as is
 if [ ! -f "$CONFIG_FILE" ]; then
+    if [ -n "$REASONING_EFFORT" ]; then
+        REASONING_JSON=$',\n            "reasoning":{\n                "effort":"'"$REASONING_EFFORT"'"\n            }'
+    else
+        REASONING_JSON=""
+    fi
     # the "user" field in the temp config is not used in toolathlon, but we have to put it here for compatibility
     cat > "$CONFIG_FILE" <<EOF
     {
@@ -64,7 +109,7 @@ if [ ! -f "$CONFIG_FILE" ]; then
         "generation":{
             "temperature": $TEMPERATURE,
             "top_p": $TOP_P,
-            "max_tokens": $MAX_TOKENS
+            "max_tokens": $MAX_TOKENS$REASONING_JSON
         },
         "tool":{
             "tool_choice": "auto",

@@ -246,8 +246,14 @@ def reinitialize_course(canvas_api, canvas_utils, course_id, teacher_info, email
                     break
             
             if not teacher_enrolled:
-                # Add teacher to course
-                if canvas_utils.add_user_to_course_by_email(course_id, teacher_email, 'TeacherEnrollment'):
+                # Add teacher to course (create user if missing)
+                if canvas_utils.add_user_to_course_by_email(
+                    course_id,
+                    teacher_email,
+                    'TeacherEnrollment',
+                    name=teacher_info.get('name'),
+                    allow_create=True
+                ):
                     print(f"      ✅ Added {teacher_info['name']} as teacher")
                 else:
                     print(f"      ⚠️  Could not add teacher {teacher_email}")

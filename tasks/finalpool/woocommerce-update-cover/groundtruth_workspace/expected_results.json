@@ -1,91 +1,91 @@
 {
   "expected_updates": {
-    "429": {
+    "22": {
       "product_name": "Rainbow Sneakers",
-      "expected_top_variation_id": 430,
-      "expected_featured_image_id": 423,
+      "expected_top_variation_id": 23,
+      "expected_featured_image_id": 11,
       "expected_color": "Red",
       "expected_sales_quantity": 9,
       "current_featured_image_id": null,
       "all_variations_sales": [
         {
-          "variation_id": 430,
+          "variation_id": 23,
           "color": "Red",
           "sales": 9
         },
         {
-          "variation_id": 432,
+          "variation_id": 25,
           "color": "Green",
           "sales": 8
         },
         {
-          "variation_id": 433,
+          "variation_id": 26,
           "color": "Yellow",
           "sales": 4
         },
         {
-          "variation_id": 431,
+          "variation_id": 24,
           "color": "Blue",
           "sales": 2
         }
       ]
     },
-    "434": {
+    "27": {
       "product_name": "Fashion Backpack",
-      "expected_top_variation_id": 436,
-      "expected_featured_image_id": 424,
+      "expected_top_variation_id": 29,
+      "expected_featured_image_id": 13,
       "expected_color": "Blue",
-      "expected_sales_quantity": 15,
+      "expected_sales_quantity": 5,
       "current_featured_image_id": null,
       "all_variations_sales": [
         {
-          "variation_id": 436,
+          "variation_id": 29,
           "color": "Blue",
-          "sales": 15
-        },
-        {
-          "variation_id": 435,
-          "color": "Red",
-          "sales": 7
-        },
-        {
-          "variation_id": 438,
-          "color": "Yellow",
           "sales": 5
         },
         {
-          "variation_id": 437,
+          "variation_id": 28,
+          "color": "Red",
+          "sales": 3
+        },
+        {
+          "variation_id": 30,
           "color": "Green",
+          "sales": 2
+        },
+        {
+          "variation_id": 31,
+          "color": "Yellow",
           "sales": 1
         }
       ]
     },
-    "439": {
+    "32": {
       "product_name": "Wireless Bluetooth Headphones",
-      "expected_top_variation_id": 440,
-      "expected_featured_image_id": 423,
-      "expected_color": "Red",
-      "expected_sales_quantity": 9,
+      "expected_top_variation_id": 36,
+      "expected_featured_image_id": 17,
+      "expected_color": "Yellow",
+      "expected_sales_quantity": 11,
       "current_featured_image_id": null,
       "all_variations_sales": [
         {
-          "variation_id": 440,
-          "color": "Red",
-          "sales": 9
-        },
-        {
-          "variation_id": 442,
-          "color": "Green",
-          "sales": 5
-        },
-        {
-          "variation_id": 443,
+          "variation_id": 36,
           "color": "Yellow",
+          "sales": 11
+        },
+        {
+          "variation_id": 35,
+          "color": "Green",
+          "sales": 6
+        },
+        {
+          "variation_id": 34,
+          "color": "Blue",
           "sales": 4
         },
         {
-          "variation_id": 441,
-          "color": "Blue",
+          "variation_id": 33,
+          "color": "Red",
           "sales": 2
         }
       ]
@@ -94,29 +94,29 @@
   "total_products_to_update": 3,
   "analysis_period": {
     "description": "Last week (Monday to Sunday)",
-    "start_date": "2025-09-08",
-    "end_date": "2025-09-14",
-    "note": "The best-selling variation is determined based on randomly assigned popularity and simulated actual sales data. Any variation may become the top seller."
+    "start_date": "2026-02-09",
+    "end_date": "2026-02-15",
+    "note": "Based on random popularity and actual simulated sales data, any variation can become the best sales"
   },
   "created_test_data": {
     "products_count": 3,
     "variations_total": 12,
-    "total_orders": 49,
-    "total_quantity_sold": 71,
-    "average_order_quantity": 1.45
+    "total_orders": 44,
+    "total_quantity_sold": 57,
+    "average_order_quantity": 1.3
   },
   "sales_summary": {
-    "442": 5,
-    "430": 9,
-    "431": 2,
-    "435": 7,
-    "440": 9,
-    "436": 15,
-    "433": 4,
-    "443": 4,
-    "437": 1,
-    "432": 8,
-    "441": 2,
-    "438": 5
+    "23": 9,
+    "28": 3,
+    "24": 2,
+    "29": 5,
+    "36": 11,
+    "34": 4,
+    "26": 4,
+    "25": 8,
+    "30": 2,
+    "35": 6,
+    "33": 2,
+    "31": 1
   }
 }

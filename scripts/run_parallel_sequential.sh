@@ -16,27 +16,15 @@ WROKERS=10
 # Define the model provider list, using | to separate the model name and the provider
 # See `utils/api_model/model_provider.py` for the available models and providers
 MODEL_PROVIDER_LIST=(
-    # "grok-4-fast|openrouter"
-    # "grok-code-fast-1|openrouter"
-    # "claude-4.5-haiku-1001|openrouter"
-    # "kimi-k2-0905|kimi_official"
-    # "deepseek-v3.2-exp|deepseek_official"
-    # "qwen-3-coder|qwen_official"
-    # "glm-4.6|openrouter"
-    # "grok-4|openrouter"
-    # "claude-4.5-sonnet-0929|openrouter"
-    # "claude-4-sonnet-0514|openrouter"
-    # "gpt-5-mini|openrouter"
-    # "o3|openrouter"
-    # "o4-mini|openrouter"
-    # "gpt-5|openrouter"
-    # "gpt-5-high|openrouter"
-    # "gemini-2.5-flash|openrouter"
-    # "gemini-3-pro-preview|openrouter"
-    "claude-4.5-opus|openrouter" # you can also use this unified model provider, as long as you correctly set the environment variables TOOLATHLON_OPENAI_BASE_URL and TOOLATHLON_OPENAI_API_KEY
+    "galapagos-alpha|openai_stateful_responses"
+    "macaroni-alpha|openai_stateful_responses"
+    "gpt-5.2|openai_stateful_responses"
+    "gpt-5.3-codex|openai_stateful_responses"
 )
 
 # Main Loop, you can set the number of attempts to run the same model with the same provider
+RUN_DATE=$(date +%Y%m%d)
+
 for attempt in {2..3}; do
     for model_provider in "${MODEL_PROVIDER_LIST[@]}"; do
         # Parse model name and provider
@@ -52,6 +40,6 @@ for attempt in {2..3}; do
         STORED_MODEL_SHORT_NAME=$(echo "$MODEL_SHORT_NAME" | sed 's|/|_|g')
 
         bash global_preparation/deploy_containers.sh $poste_configure_dovecot
-        bash scripts/run_parallel.sh "$MODEL_SHORT_NAME" "$DUMP_PATH/${STORED_MODEL_SHORT_NAME}_${attempt}" "$PROVIDER" "$WROKERS" "$TASK_IMAGE"
+        bash scripts/run_parallel.sh "$MODEL_SHORT_NAME" "$DUMP_PATH/${STORED_MODEL_SHORT_NAME}_${attempt}_${RUN_DATE}" "$PROVIDER" "$WROKERS" "$TASK_IMAGE"
     done
 done

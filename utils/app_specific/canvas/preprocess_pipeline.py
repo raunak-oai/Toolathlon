@@ -25,8 +25,10 @@ class CanvasPreprocessUtils:
         """
         self.canvas = canvas_api
     
-    def add_user_to_course_by_email(self, course_id: int, user_email: str, 
-                                   role: str = 'StudentEnrollment') -> bool:
+    def add_user_to_course_by_email(self, course_id: int, user_email: str,
+                                   role: str = 'StudentEnrollment',
+                                   name: Optional[str] = None,
+                                   allow_create: bool = False) -> bool:
         """
         Add a user to a course by email address
         
@@ -38,11 +40,19 @@ class CanvasPreprocessUtils:
         Returns:
             True if successful, False otherwise
         """
-        # Find the user (don't create, users should already exist)
+        # Find the user (optionally create if missing)
         user = self.canvas.find_user_by_email(user_email)
         if not user:
-            print(f"User not found: {user_email}")
-            return False
+            if not allow_create:
+                print(f"User not found: {user_email}")
+                return False
+
+            display_name = name or user_email
+            print(f"User not found: {user_email}. Creating user {display_name}...")
+            user = self.canvas.create_user(display_name, user_email)
+            if not user:
+                print(f"Failed to create user: {user_email}")
+                return False
         
         # Enroll user in course
         enrollment = self.canvas.enroll_user(course_id, user['id'], role)
@@ -102,7 +112,13 @@ class CanvasPreprocessUtils:
                     email = user_data.get(email_column, '').strip()
                     
                     if name and email:
-                        if self.add_user_to_course_by_email(course_id, email, role):
+                        if self.add_user_to_course_by_email(
+                            course_id,
+                            email,
+                            role,
+                            name=name,
+                            allow_create=True
+                        ):
                             stats['successful'] += 1
                             print(f"Enrolled user {index+1}: {name} ({email})")
                         else:

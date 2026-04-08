@@ -1,0 +1,227 @@
+{
+  "site_url": "http://localhost:10003/store81",
+  "consumer_key": "ck_woocommerce_token_emma_206rnIn",
+  "consumer_secret": "cs_woocommerce_token_emma_206rnIn",
+  "initialization_date": "2026-02-21T09:15:40.647433",
+  "product_mapping": {
+    "East": {
+      "PROD001": "26",
+      "PROD002": "27",
+      "PROD003": "28",
+      "PROD004": "29",
+      "PROD005": "30",
+      "PROD006": "31",
+      "PROD007": "32",
+      "PROD008": "33",
+      "PROD009": "34",
+      "PROD010": "35",
+      "PROD011": "36",
+      "PROD012": "37",
+      "PROD013": "38",
+      "PROD014": "39",
+      "PROD015": "40",
+      "ProD016": "41",
+      "ProD017": "42"
+    },
+    "South": {
+      "PROD001": "43",
+      "PROD002": "44",
+      "PROD003": "45",
+      "PROD004": "46",
+      "PROD005": "47",
+      "PROD006": "48",
+      "PROD007": "49",
+      "PROD008": "50",
+      "PROD009": "51",
+      "PROD010": "52",
+      "PROD011": "53",
+      "PROD012": "54",
+      "PROD013": "55",
+      "PROD014": "56",
+      "PROD015": "57",
+      "ProD016": "58",
+      "ProD017": "59"
+    },
+    "West": {
+      "PROD001": "60",
+      "PROD002": "61",
+      "PROD003": "62",
+      "PROD004": "63",
+      "PROD005": "64",
+      "PROD006": "65",
+      "PROD007": "66",
+      "PROD008": "67",
+      "PROD009": "68",
+      "PROD010": "69",
+      "PROD011": "70",
+      "PROD012": "71",
+      "PROD013": "72",
+      "PROD014": "73",
+      "PROD015": "74",
+      "ProD016": "75",
+      "ProD017": "76"
+    }
+  },
+  "categories": {
+    "Electronic Products": 16,
+    "Clothing, Shoes & Accessories": 17,
+    "Home & Living": 18,
+    "Sports & Outdoors": 19,
+    "Beauty & Personal Care": 20
+  },
+  "products": [
+    {
+      "original_id": "PROD001",
+      "wc_id": 9,
+      "name": "iPhone 15 Pro",
+      "sku": "PROD001",
+      "category": "Electronic Products",
+      "price": 999.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD002",
+      "wc_id": 10,
+      "name": "MacBook Air M2",
+      "sku": "PROD002",
+      "category": "Electronic Products",
+      "price": 1299.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD003",
+      "wc_id": 11,
+      "name": "AirPods Pro",
+      "sku": "PROD003",
+      "category": "Electronic Products",
+      "price": 249.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD004",
+      "wc_id": 12,
+      "name": "iPad Air",
+      "sku": "PROD004",
+      "category": "Electronic Products",
+      "price": 599.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD005",
+      "wc_id": 13,
+      "name": "Apple Watch Series 9",
+      "sku": "PROD005",
+      "category": "Electronic Products",
+      "price": 399.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD006",
+      "wc_id": 14,
+      "name": "Redmi Note 12 Pro",
+      "sku": "PROD006",
+      "category": "Electronic Products",
+      "price": 1999.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD007",
+      "wc_id": 15,
+      "name": "Sony WH-1000XM5",
+      "sku": "PROD007",
+      "category": "Electronic Products",
+      "price": 2499.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD008",
+      "wc_id": 16,
+      "name": "Samsung 65\" QLED TV",
+      "sku": "PROD008",
+      "category": "Electronic Products",
+      "price": 12999.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD009",
+      "wc_id": 17,
+      "name": "Bose QuietComfort Ultra",
+      "sku": "PROD009",
+      "category": "Electronic Products",
+      "price": 2799.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD010",
+      "wc_id": 18,
+      "name": "LG OLED 77-inch C4",
+      "sku": "PROD010",
+      "category": "Electronic Products",
+      "price": 24999.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD011",
+      "wc_id": 19,
+      "name": "Sony Alpha 7R V Camera",
+      "sku": "PROD011",
+      "category": "Electronic Products",
+      "price": 28999.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD012",
+      "wc_id": 20,
+      "name": "Logitech MX Master 3S",
+      "sku": "PROD012",
+      "category": "Electronic Products",
+      "price": 699.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD013",
+      "wc_id": 21,
+      "name": "Apple Watch Series 8",
+      "sku": "PROD013",
+      "category": "Electronic Products",
+      "price": 299.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD014",
+      "wc_id": 22,
+      "name": "MacBook Air M4",
+      "sku": "PROD014",
+      "category": "Electronic Products",
+      "price": 1599.99,
+      "success": true
+    },
+    {
+      "original_id": "PROD015",
+      "wc_id": 23,
+      "name": "AirPods Pro Max",
+      "sku": "PROD015",
+      "category": "Electronic Products",
+      "price": 269.99,
+      "success": true
+    },
+    {
+      "original_id": "ProD016",
+      "wc_id": 24,
+      "name": "NVIDIA GeForce RTX 4090",
+      "sku": "ProD016",
+      "category": "Electronic Products",
+      "price": 9999.99,
+      "success": true
+    },
+    {
+      "original_id": "ProD017",
+      "wc_id": 25,
+      "name": "Microsoft Surface Pro 9",
+      "sku": "ProD017",
+      "category": "Electronic Products",
+      "price": 8999.99,
+      "success": true
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
     "global_task_config":{
-        "max_turns": 50,
-        "max_steps_under_single_turn_mode": 200,
+        "max_turns": 200,
+        "max_steps_under_single_turn_mode": 800,
         "dump_path":"./dumps",
         "direct_to_dumps": true
     },
@@ -14,14 +14,17 @@
             "provider": "aihubmix"
         },
         "generation":{
-            "temperature":0.6,
-            "top_p":1.0,
-            "max_tokens":4096
+            "temperature":null,
+            "top_p":null,
+            "max_tokens":null,
+            "reasoning":{
+                "effort":"xhigh"
+            }
         },
         "tool":{
             "tool_choice": "auto",
             "parallel_tool_calls":true,
-            "max_inner_turns": 2000
+            "max_inner_turns": 2000 
         }
     },
     "user":{
